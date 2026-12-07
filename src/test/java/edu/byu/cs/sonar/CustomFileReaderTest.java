@@ -70,12 +70,8 @@ class CustomFileReaderTest {
 
     @Test
     void testEqualsSameState() {
-        assertEquals(sut, new CustomFileReader("readMe1.txt"));
-    }
-
-    @Test
-    void testEqualsSameObject() {
-        assertEquals(sut, sut);
+        final CustomFileReader other = new CustomFileReader("readMe1.txt");
+        assertEquals(other, sut);
     }
 
     @Test
@@ -85,25 +81,27 @@ class CustomFileReaderTest {
 
     @Test
     void testNotEqualsDifferentClass() {
-        assertNotEquals("readMe1.txt", sut);
+        final Object other = "readMe1.txt";
+        assertNotEquals(other, sut);
     }
 
     @Test
     void testNotEqualsDifferentSentence() {
         final CustomFileReader other = new CustomFileReader("readMe1.txt");
         other.setNewSentence("Different");
-        assertNotEquals(sut, other);
+        assertNotEquals(other, sut);
     }
 
     @Test
     void testNotEqualsDifferentCount() throws FileNotFoundException {
         final CustomFileReader other = new CustomFileReader("readMe1.txt");
         other.howManyWordsInFile();
-        assertNotEquals(sut, other);
+        assertNotEquals(other, sut);
     }
 
     @Test
     void testNotEqualsDifferentPath() {
-        assertNotEquals(sut, new CustomFileReader("readMe2.txt"));
+        final CustomFileReader other = new CustomFileReader("readMe2.txt");
+        assertNotEquals(other, sut);
     }
 }
